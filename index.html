@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ProText - Advanced Rich Text Editor</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="background-decoration"></div>
+    
+    <div class="container">
+        <!-- Header -->
+        <header class="editor-header">
+            <div class="header-left">
+                <div class="logo">
+                    <i class="fas fa-pen-nib"></i>
+                    <span>ProText</span>
+                </div>
+                <p class="subtitle">Advanced Rich Text Editor</p>
+            </div>
+            <div class="header-right">
+                <button class="icon-btn" id="statsBtn" title="Word & Character Count">
+                    <i class="fas fa-chart-simple"></i>
+                    <span class="stats-label">Stats</span>
+                </button>
+                <button class="icon-btn" id="themeToggle" title="Toggle Dark Mode">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Toolbar -->
+        <div class="toolbar-section">
+            <div class="toolbar">
+                <!-- File Operations -->
+                <div class="toolbar-group">
+                    <button class="tool-btn" id="newDoc" title="New Document">
+                        <i class="fas fa-file"></i>
+                        <span>New</span>
+                    </button>
+                    <button class="tool-btn" id="openFile" title="Open File">
+                        <i class="fas fa-folder-open"></i>
+                        <span>Open</span>
+                    </button>
+                    <button class="tool-btn" id="saveDoc" title="Save as TXT">
+                        <i class="fas fa-save"></i>
+                        <span>Save</span>
+                    </button>
+                    <button class="tool-btn dropdown-trigger" title="Export Options">
+                        <i class="fas fa-download"></i>
+                        <span>Export</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="dropdown-menu">
+                        <button class="dropdown-item" id="exportHTML">
+                            <i class="fas fa-code"></i> Export as HTML
+                        </button>
+                        <button class="dropdown-item" id="exportPDF">
+                            <i class="fas fa-file-pdf"></i> Export as PDF
+                        </button>
+                        <button class="dropdown-item" id="exportTXT">
+                            <i class="fas fa-file-alt"></i> Export as TXT
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Separator -->
+                <div class="separator"></div>
+
+                <!-- Text Formatting -->
+                <div class="toolbar-group">
+                    <button class="format-btn" id="bold" title="Bold (Ctrl+B)">
+                        <i class="fas fa-bold"></i>
+                    </button>
+                    <button class="format-btn" id="italic" title="Italic (Ctrl+I)">
+                        <i class="fas fa-italic"></i>
+                    </button>
+                    <button class="format-btn" id="underline" title="Underline (Ctrl+U)">
+                        <i class="fas fa-underline"></i>
+                    </button>
+                    <button class="format-btn" id="strikethrough" title="Strikethrough">
+                        <i class="fas fa-strikethrough"></i>
+                    </button>
+                    <button class="format-btn" id="superscript" title="Superscript">
+                        <i class="fas fa-superscript"></i>
+                    </button>
+                    <button class="format-btn" id="subscript" title="Subscript">
+                        <i class="fas fa-subscript"></i>
+                    </button>
+                </div>
+
+                <!-- Separator -->
+                <div class="separator"></div>
+
+                <!-- Colors -->
+                <div class="toolbar-group">
+                    <div class="color-picker-wrapper">
+                        <input type="color" id="textColor" class="color-input" value="#000000" title="Text Color">
+                        <span class="color-label">Text</span>
+                    </div>
+                    <div class="color-picker-wrapper">
+                        <input type="color" id="bgColor" class="color-input" value="#FFFF00" title="Highlight Color">
+                        <span class="color-label">Highlight</span>
+                    </div>
+                </div>
+
+                <!-- Separator -->
+                <div class="separator"></div>
+
+                <!-- Font Settings -->
+                <div class="toolbar-group">
+                    <select id="fontFamily" class="dropdown-select" title="Font Family">
+                        <option value="'Sora', sans-serif">Sora</option>
+                        <option value="'JetBrains Mono', monospace">JetBrains Mono</option>
+                        <option value="'Georgia', serif">Georgia</option>
+                        <option value="'Courier New', monospace">Courier New</option>
+                        <option value="'Arial', sans-serif">Arial</option>
+                        <option value="'Times New Roman', serif">Times New Roman</option>
+                        <option value="'Trebuchet MS', sans-serif">Trebuchet MS</option>
+                        <option value="'Verdana', sans-serif">Verdana</option>
+                        <option value="'Comic Sans MS', cursive">Comic Sans MS</option>
+                        <option value="'Impact', sans-serif">Impact</option>
+                    </select>
+                    <select id="fontSize" class="dropdown-select" title="Font Size">
+                        <option value="12px">12px</option>
+                        <option value="14px">14px</option>
+                        <option value="16px" selected>16px</option>
+                        <option value="18px">18px</option>
+                        <option value="20px">20px</option>
+                        <option value="24px">24px</option>
+                        <option value="28px">28px</option>
+                        <option value="32px">32px</option>
+                        <option value="36px">36px</option>
+                        <option value="40px">40px</option>
+                    </select>
+                </div>
+
+                <!-- Separator -->
+                <div class="separator"></div>
+
+                <!-- Alignment -->
+                <div class="toolbar-group">
+                    <button class="format-btn" id="alignLeft" title="Align Left">
+                        <i class="fas fa-align-left"></i>
+                    </button>
+                    <button class="format-btn" id="alignCenter" title="Align Center">
+                        <i class="fas fa-align-center"></i>
+                    </button>
+                    <button class="format-btn" id="alignRight" title="Align Right">
+                        <i class="fas fa-align-right"></i>
+                    </button>
+                    <button class="format-btn" id="alignJustify" title="Justify">
+                        <i class="fas fa-align-justify"></i>
+                    </button>
+                </div>
+
+                <!-- Separator -->
+                <div class="separator"></div>
+
+                <!-- Lists & Indentation -->
+                <div class="toolbar-group">
+                    <button class="format-btn" id="orderedList" title="Ordered List">
+                        <i class="fas fa-list-ol"></i>
+                    </button>
+                    <button class="format-btn" id="unorderedList" title="Unordered List">
+                        <i class="fas fa-list-ul"></i>
+                    </button>
+                    <button class="format-btn" id="indent" title="Increase Indent">
+                        <i class="fas fa-indent"></i>
+                    </button>
+                    <button class="format-btn" id="outdent" title="Decrease Indent">
+                        <i class="fas fa-outdent"></i>
+                    </button>
+                </div>
+
+                <!-- Separator -->
+                <div class="separator"></div>
+
+                <!-- Headings -->
+                <div class="toolbar-group">
+                    <select id="headingStyle" class="dropdown-select" title="Heading Style">
+                        <option value="p">Paragraph</option>
+                        <option value="h1">Heading 1</option>
+                        <option value="h2">Heading 2</option>
+                        <option value="h3">Heading 3</option>
+                        <option value="h4">Heading 4</option>
+                        <option value="h5">Heading 5</option>
+                        <option value="h6">Heading 6</option>
+                    </select>
+                </div>
+
+                <!-- Separator -->
+                <div class="separator"></div>
+
+                <!-- Links & Special -->
+                <div class="toolbar-group">
+                    <button class="format-btn" id="createLink" title="Insert Link">
+                        <i class="fas fa-link"></i>
+                    </button>
+                    <button class="format-btn" id="removeLink" title="Remove Link">
+                        <i class="fas fa-unlink"></i>
+                    </button>
+                    <button class="format-btn" id="insertImage" title="Insert Image">
+                        <i class="fas fa-image"></i>
+                    </button>
+                    <button class="format-btn" id="insertHR" title="Insert Horizontal Line">
+                        <i class="fas fa-minus"></i>
+                    </button>
+                </div>
+
+                <!-- Separator -->
+                <div class="separator"></div>
+
+                <!-- Undo/Redo -->
+                <div class="toolbar-group">
+                    <button class="format-btn" id="undo" title="Undo">
+                        <i class="fas fa-undo"></i>
+                    </button>
+                    <button class="format-btn" id="redo" title="Redo">
+                        <i class="fas fa-redo"></i>
+                    </button>
+                    <button class="format-btn" id="clearFormatting" title="Clear Formatting">
+                        <i class="fas fa-eraser"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Editor Area -->
+        <div class="editor-wrapper">
+            <div id="editor" class="editor" contenteditable="true" spellcheck="true"></div>
+            <div class="editor-footer">
+                <span id="wordCount">Words: 0 | Characters: 0</span>
+                <span id="lastSaved">Last saved: Never</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Stats Modal -->
+    <div id="statsModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Document Statistics</h2>
+                <button class="close-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="stat-row">
+                    <span class="stat-label">Words:</span>
+                    <span class="stat-value" id="statsWords">0</span>
+                </div>
+                <div class="stat-row">
+                    <span class="stat-label">Characters (no spaces):</span>
+                    <span class="stat-value" id="statsCharacters">0</span>
+                </div>
+                <div class="stat-row">
+                    <span class="stat-label">Characters (with spaces):</span>
+                    <span class="stat-value" id="statsCharactersWithSpaces">0</span>
+                </div>
+                <div class="stat-row">
+                    <span class="stat-label">Paragraphs:</span>
+                    <span class="stat-value" id="statsParagraphs">0</span>
+                </div>
+                <div class="stat-row">
+                    <span class="stat-label">Reading Time:</span>
+                    <span class="stat-value" id="statsReadingTime">0 min</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hidden Input for File Upload -->
+    <input type="file" id="fileInput" accept=".txt,.html" style="display:none;">
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
